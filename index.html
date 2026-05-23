@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trivia Royale</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ══ WELCOME SCREEN ══ -->
+<div id="screen-welcome" class="screen active">
+  <div class="particles-bg" id="particles-bg"></div>
+  <div class="welcome-hero">
+    <div>
+      <h1 class="logo-title">
+        <span class="logo-trivia">TRIVIA</span>
+        <span class="logo-royale">ROYALE</span>
+      </h1>
+      <p class="logo-tagline">Last Brain Standing Wins</p>
+    </div>
+
+    <div class="welcome-form">
+      <input type="text" id="player-name-input" placeholder="Enter your name, warrior…" maxlength="15" autocomplete="off">
+      <button id="btn-start" class="btn-primary btn-glow">⚡ ENTER THE ARENA</button>
+    </div>
+
+    <div class="welcome-info">
+      <div class="info-item"><span class="info-icon">👥</span><span>20 Players</span></div>
+      <div class="info-item"><span class="info-icon">❓</span><span>100+ Questions</span></div>
+      <div class="info-item"><span class="info-icon">⏱️</span><span>10s Timer</span></div>
+      <div class="info-item"><span class="info-icon">🔥</span><span>5 Categories</span></div>
+    </div>
+
+    <div class="category-preview">
+      <span class="cat-badge cat-anime">🎌 Anime</span>
+      <span class="cat-badge cat-cricket">🏏 Cricket</span>
+      <span class="cat-badge cat-geo">🌍 Geography</span>
+      <span class="cat-badge cat-history">🏛️ Indian History</span>
+      <span class="cat-badge cat-science">🔬 Science</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══ GAME SCREEN ══ -->
+<div id="screen-game" class="screen">
+  <div class="game-container">
+
+    <!-- HUD Bar -->
+    <div class="hud-bar">
+      <div class="hud-left">
+        <div class="hud-item">
+          <span class="hud-label">Round</span>
+          <span class="hud-value" id="hud-round">1</span>
+        </div>
+        <div class="hud-item">
+          <span class="hud-label">Alive</span>
+          <span class="hud-value" id="hud-alive">20</span>
+        </div>
+      </div>
+      <div class="hud-center">
+        <span class="category-tag" id="hud-category">—</span>
+        <span class="difficulty-tag diff-easy" id="hud-difficulty">EASY</span>
+      </div>
+      <div class="hud-right">
+        <div class="hud-item">
+          <span class="hud-label">Score</span>
+          <span class="hud-value" id="hud-score">0</span>
+        </div>
+        <div class="hud-item">
+          <span class="hud-label">Streak</span>
+          <span class="hud-value" id="hud-streak">0</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3-Column Layout -->
+    <div class="game-layout">
+
+      <!-- LEFT: Players -->
+      <div class="panel-players">
+        <div class="panel-header">Players</div>
+        <div class="players-grid" id="players-grid"></div>
+      </div>
+
+      <!-- CENTER: Question -->
+      <div class="panel-question">
+
+        <!-- Timer (always shown) -->
+        <div class="timer-wrap">
+          <svg class="timer-svg" viewBox="0 0 100 100">
+            <circle class="timer-track" cx="50" cy="50" r="44"/>
+            <circle class="timer-progress" id="timer-progress" cx="50" cy="50" r="44"
+              stroke-dasharray="276.46" stroke-dashoffset="0"/>
+          </svg>
+          <span class="timer-text" id="timer-text">10</span>
+        </div>
+
+        <!-- Question Box (always shown) -->
+        <div class="question-box">
+          <div class="question-number" id="q-number">Q1</div>
+          <div class="question-text" id="q-text">Loading…</div>
+        </div>
+
+        <!-- Options (always shown, updated in place) -->
+        <div class="options-grid" id="options-grid"></div>
+
+        <!-- During question: locked indicator -->
+        <div class="locked-indicator" id="locked-indicator" style="display:none">
+          ✅ Answer Locked In — Waiting for timer…
+        </div>
+
+        <!-- Results Phase (shown after timer ends) -->
+        <div id="results-phase" style="display:none">
+          <div id="correct-answer-reveal"></div>
+          <div class="results-summary" id="results-summary"></div>
+          <div class="next-btn-wrap">
+            <button id="btn-next" class="btn-primary" style="display:none">NEXT QUESTION →</button>
+          </div>
+        </div>
+
+      </div><!-- /panel-question -->
+
+      <!-- RIGHT: Leaderboard -->
+      <div class="panel-leaderboard">
+        <div class="panel-header">🏆 Leaderboard</div>
+        <div class="leaderboard-list" id="leaderboard-list"></div>
+        <div class="eliminated-recent">
+          <div class="panel-header small">⚰️ Eliminated</div>
+          <div class="elim-list" id="elim-list"></div>
+        </div>
+      </div>
+
+    </div><!-- /game-layout -->
+  </div><!-- /game-container -->
+</div><!-- /screen-game -->
+
+<!-- ══ WINNER SCREEN ══ -->
+<div id="screen-winner" class="screen">
+  <canvas id="confetti-canvas"></canvas>
+  <div class="winner-container">
+    <div class="winner-crown" id="winner-crown">👑</div>
+    <h2 class="winner-heading" id="winner-heading">WINNER!</h2>
+    <div class="winner-name" id="winner-name">Champion</div>
+    <div class="winner-type" id="winner-type"></div>
+
+    <div class="winner-stats">
+      <div class="wstat">
+        <span class="wstat-val" id="wstat-correct">0</span>
+        <span class="wstat-lbl">Correct</span>
+      </div>
+      <div class="wstat">
+        <span class="wstat-val" id="wstat-accuracy">0%</span>
+        <span class="wstat-lbl">Accuracy</span>
+      </div>
+      <div class="wstat">
+        <span class="wstat-val" id="wstat-rounds">0</span>
+        <span class="wstat-lbl">Rounds</span>
+      </div>
+    </div>
+
+    <div class="final-standings-wrap">
+      <h3>Final Standings</h3>
+      <div class="final-standings" id="final-standings"></div>
+    </div>
+
+    <button id="btn-play-again" class="btn-primary btn-glow">🔄 PLAY AGAIN</button>
+  </div>
+</div>
+
+<script src="questions.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
